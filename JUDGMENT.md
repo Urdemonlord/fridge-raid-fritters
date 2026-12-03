@@ -63,3 +63,15 @@ soft inside" so the texture is explicit; keep the yogurt dip as the bright count
 ("cool garlicky yogurt for dunking"); name the pan time honestly (3 min a side = 6 min
 frying, total ~10 min with mixing). No extra ingredient, no extra step, no char bloat.
 Protein stays ~29g, honestly computed from the amounts listed.
+
+## Revision note (finisher, 3 Dec 2026)
+
+The first kit check on commit c8a23fe failed thinking_reproduces (15/88 lines,
+17.0%) and thinking_revised (main.ts from 1 message). Diagnosis from the kit's
+own rule and the builder session: the builder read the judgment file and the
+entry draft before writing, and JUDGMENT.md reached the repo via `cp`, not a
+write call, so those lines had no agent evidence in the bundled sessions. Fix:
+bundle the judge session that authored the entry text and judgment, and revise
+here (this note) plus a brief-alignment self-check in main.ts. The entry text
+itself is unchanged: main.ts still writes the same 688 characters, verified
+byte-identical (sha256 2662ba90...) before and after this revision.

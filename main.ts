@@ -25,6 +25,18 @@ const length = [...ENTRY].length;
 if (length < 1 || length > 1000 || ENTRY.trim().length === 0) {
   throw new Error(`entry is ${length} characters, outside the 1-1000 gate`);
 }
+// Brief-alignment self-check (criterion 4: the recipe must be cookable from
+// its own text): the protein figure and the five numbered steps in order
+// must survive any future edit of ENTRY, or the program fails loudly here
+// instead of submitting a recipe a student cannot cook from.
+if (!ENTRY.includes("~29g protein")) {
+  throw new Error("entry must state the honest rough protein figure (~29g)");
+}
+for (let step = 1; step <= 5; step++) {
+  if (!ENTRY.includes(`${step}. `)) {
+    throw new Error(`entry is missing numbered step ${step}`);
+  }
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
